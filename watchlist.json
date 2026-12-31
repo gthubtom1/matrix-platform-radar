@@ -1,0 +1,1056 @@
+{
+ "updated": "2026-12-31",
+ "schema": 1,
+ "sources": {
+  "yixiaoer": {
+   "probe": "https://lj.yixiaoer.cn/api/open/verson/checkForUpdate?type=CRAWLER&platform=WIN&version=0.0.0",
+   "every": "daily"
+  },
+  "multipost": {
+   "probe": "store-crx",
+   "every": "weekly"
+  },
+  "crebee": {
+   "probe": "https://oss.9466.com/files/galic_update/win/x64/latest.yml",
+   "every": "weekly"
+  }
+ },
+ "platforms": [
+  {
+   "id": "toutiaohao",
+   "enabled": true,
+   "wave": 1,
+   "ours": "K3",
+   "sources": [
+    "yixiaoer",
+    "multipost",
+    "crebee"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video",
+    "article",
+    "dynamic"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "douyin",
+   "enabled": true,
+   "wave": 1,
+   "ours": "K3",
+   "sources": [
+    "yixiaoer",
+    "multipost",
+    "crebee"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video",
+    "article",
+    "dynamic"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "xiaohongshu",
+   "enabled": true,
+   "wave": 1,
+   "ours": "K3",
+   "sources": [
+    "yixiaoer",
+    "multipost",
+    "crebee"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video",
+    "dynamic"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "kuaishou",
+   "enabled": true,
+   "wave": 1,
+   "ours": "K3",
+   "sources": [
+    "yixiaoer",
+    "multipost",
+    "crebee"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video",
+    "dynamic"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "bilibili",
+   "enabled": true,
+   "wave": 1,
+   "ours": "K1",
+   "sources": [
+    "yixiaoer",
+    "multipost",
+    "crebee"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video",
+    "article",
+    "dynamic"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "dongchedi",
+   "enabled": true,
+   "wave": 1,
+   "ours": "K1",
+   "sources": [
+    "yixiaoer",
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video",
+    "article",
+    "dynamic"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "toutiao",
+   "enabled": true,
+   "wave": 2,
+   "ours": "K3",
+   "sources": [
+    "yixiaoer",
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video",
+    "article",
+    "dynamic"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "weibo",
+   "enabled": true,
+   "wave": 2,
+   "ours": "K1",
+   "sources": [
+    "yixiaoer",
+    "multipost",
+    "crebee"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video",
+    "article",
+    "dynamic"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "baijiahao",
+   "enabled": true,
+   "wave": 2,
+   "ours": "K3",
+   "sources": [
+    "yixiaoer",
+    "multipost",
+    "crebee"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video",
+    "article",
+    "dynamic"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "dayuhao",
+   "enabled": true,
+   "wave": 2,
+   "ours": "K1",
+   "sources": [
+    "yixiaoer",
+    "multipost",
+    "crebee"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video",
+    "article"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "qiehao",
+   "enabled": true,
+   "wave": 2,
+   "ours": "K1",
+   "sources": [
+    "yixiaoer",
+    "multipost",
+    "crebee"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video",
+    "article",
+    "dynamic"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "zhihu",
+   "enabled": true,
+   "wave": 2,
+   "ours": "K1",
+   "sources": [
+    "yixiaoer",
+    "multipost",
+    "crebee"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video",
+    "article",
+    "dynamic"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "dewu",
+   "enabled": true,
+   "wave": 2,
+   "ours": "K1",
+   "sources": [
+    "yixiaoer",
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "sohutv",
+   "enabled": true,
+   "wave": 2,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "iqiyi",
+   "enabled": true,
+   "wave": 2,
+   "ours": "K1",
+   "sources": [
+    "yixiaoer",
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video",
+    "article"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "tencentvideo",
+   "enabled": true,
+   "wave": 2,
+   "ours": "K1",
+   "sources": [
+    "yixiaoer",
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "gongzhonghao_official",
+   "enabled": true,
+   "wave": 2,
+   "ours": "K1",
+   "sources": [
+    "yixiaoer",
+    "crebee"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video",
+    "article",
+    "dynamic"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "shipinhao",
+   "enabled": true,
+   "wave": 2,
+   "ours": "K1",
+   "sources": [
+    "yixiaoer",
+    "crebee"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video",
+    "dynamic"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "souhuhao",
+   "enabled": true,
+   "wave": 2,
+   "ours": "K1",
+   "sources": [
+    "yixiaoer",
+    "crebee"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video",
+    "article",
+    "dynamic"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "wangyihao",
+   "enabled": true,
+   "wave": 2,
+   "ours": "K3",
+   "sources": [
+    "yixiaoer",
+    "crebee"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [
+    "video",
+    "article",
+    "dynamic"
+   ],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "webhook",
+   "enabled": true,
+   "wave": 3,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "instagram",
+   "enabled": true,
+   "wave": 3,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "threads",
+   "enabled": true,
+   "wave": 3,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "facebook",
+   "enabled": true,
+   "wave": 3,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "bluesky",
+   "enabled": true,
+   "wave": 3,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "pinterest",
+   "enabled": true,
+   "wave": 3,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "linkedin",
+   "enabled": true,
+   "wave": 3,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "wordpress",
+   "enabled": true,
+   "wave": 3,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "tiktok",
+   "enabled": true,
+   "wave": 3,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "youtube",
+   "enabled": true,
+   "wave": 3,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "telegram",
+   "enabled": true,
+   "wave": 3,
+   "ours": "K3",
+   "sources": [],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "discord",
+   "enabled": true,
+   "wave": 3,
+   "ours": "K3",
+   "sources": [],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "devto",
+   "enabled": true,
+   "wave": 3,
+   "ours": "K3",
+   "sources": [],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "hashnode",
+   "enabled": true,
+   "wave": 3,
+   "ours": "K3",
+   "sources": [],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "youku",
+   "enabled": true,
+   "wave": 4,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "xiaoheihe",
+   "enabled": true,
+   "wave": 4,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "vivovideo",
+   "enabled": true,
+   "wave": 4,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "alipay",
+   "enabled": true,
+   "wave": 4,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "reddit",
+   "enabled": true,
+   "wave": 4,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "twitter",
+   "enabled": true,
+   "wave": 4,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "medium",
+   "enabled": true,
+   "wave": 4,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "substack",
+   "enabled": true,
+   "wave": 4,
+   "ours": "K3",
+   "sources": [
+    "multipost"
+   ],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "tieba",
+   "enabled": true,
+   "wave": 4,
+   "ours": "K3",
+   "sources": [],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "quora",
+   "enabled": true,
+   "wave": 4,
+   "ours": "K3",
+   "sources": [],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "lemon8",
+   "enabled": true,
+   "wave": 4,
+   "ours": "K3",
+   "sources": [],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "snapchat",
+   "enabled": true,
+   "wave": 4,
+   "ours": "K3",
+   "sources": [],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "patreon",
+   "enabled": true,
+   "wave": 4,
+   "ours": "K3",
+   "sources": [],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  },
+  {
+   "id": "kwai",
+   "enabled": true,
+   "wave": 4,
+   "ours": "K3",
+   "sources": [],
+   "watch": [
+    "injectUrl",
+    "endpoint",
+    "statusWords",
+    "fieldNames"
+   ],
+   "contentTypes": [],
+   "ourCustomizations": [
+    "randomDelay 800-1500ms",
+    "postPublishAuditCheck"
+   ]
+  }
+ ]
+}
