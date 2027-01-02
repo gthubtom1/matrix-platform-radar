@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2027-01-02T02:57:01.573Z",
+  "updatedAt": "2027-01-02T18:58:22.771Z",
   "runs": [
     {
       "at": "2027-01-02T02:24:55.626Z",
@@ -134,6 +134,55 @@
           "version": "2.2.4",
           "hash": "5173cda43ca6dffd1df6c2beddd3cb4b3dbc88cc870d5702b5241016d8bc2aee",
           "fetchedAt": "2027-01-02T02:57:01.389Z",
+          "prevVersion": "2.2.4",
+          "prevHash": "5173cda43ca6dffd1df6c2beddd3cb4b3dbc88cc870d5702b5241016d8bc2aee",
+          "changed": false
+        }
+      },
+      "note": ""
+    },
+    {
+      "at": "2027-01-02T18:58:22.771Z",
+      "date": "2027-01-03",
+      "checkedAt": "2027-01-03 02:58:22 CST",
+      "status": "ok",
+      "baseline": false,
+      "changed": false,
+      "levels": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "report": "reports/latest.md",
+      "sources": {
+        "yixiaoer/CRAWLER": {
+          "version": "5.8.13",
+          "hash": "96f0d0abe755c5d9f449d5c6d1bd10a00ac01b23200b26b6ab84b46a460501b8",
+          "fetchedAt": "2027-01-02T18:58:02.995Z",
+          "prevVersion": "5.8.13",
+          "prevHash": "96f0d0abe755c5d9f449d5c6d1bd10a00ac01b23200b26b6ab84b46a460501b8",
+          "changed": false
+        },
+        "crebee": {
+          "version": "1.9.17",
+          "hash": "72fca3c448d9deabf99b6076ccf8ffdb59baa7d594dfb95d6ff6cf9e0c16aa1e",
+          "fetchedAt": "2027-01-02T18:58:17.453Z",
+          "prevVersion": "1.9.17",
+          "prevHash": "72fca3c448d9deabf99b6076ccf8ffdb59baa7d594dfb95d6ff6cf9e0c16aa1e",
+          "changed": false
+        },
+        "multipost": {
+          "skipped": true,
+          "version": null,
+          "hash": null,
+          "prevVersion": null,
+          "prevHash": null,
+          "changed": false
+        },
+        "yixiaoer/RPA": {
+          "version": "2.2.4",
+          "hash": "5173cda43ca6dffd1df6c2beddd3cb4b3dbc88cc870d5702b5241016d8bc2aee",
+          "fetchedAt": "2027-01-02T18:58:22.618Z",
           "prevVersion": "2.2.4",
           "prevHash": "5173cda43ca6dffd1df6c2beddd3cb4b3dbc88cc870d5702b5241016d8bc2aee",
           "changed": false
