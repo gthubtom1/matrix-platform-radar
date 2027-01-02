@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "updatedAt": "2027-01-02T02:24:55.626Z",
+  "runs": [
+    {
+      "at": "2027-01-02T02:24:55.626Z",
+      "date": "2027-01-02",
+      "checkedAt": "2027-01-02 10:24:55 CST",
+      "status": "ok",
+      "baseline": true,
+      "changed": false,
+      "levels": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "report": "reports/latest.md",
+      "sources": {
+        "yixiaoer/CRAWLER": {
+          "version": "5.8.13",
+          "hash": "96f0d0abe755c5d9f449d5c6d1bd10a00ac01b23200b26b6ab84b46a460501b8",
+          "fetchedAt": "2026-12-31T04:44:04.463Z",
+          "prevVersion": null,
+          "prevHash": null,
+          "changed": false
+        },
+        "crebee": {
+          "version": "1.9.17",
+          "hash": "72fca3c448d9deabf99b6076ccf8ffdb59baa7d594dfb95d6ff6cf9e0c16aa1e",
+          "fetchedAt": "2026-12-31T04:44:04.540Z",
+          "prevVersion": null,
+          "prevHash": null,
+          "changed": false
+        },
+        "multipost": {
+          "skipped": true,
+          "version": null,
+          "hash": null,
+          "prevVersion": null,
+          "prevHash": null,
+          "changed": false
+        }
+      },
+      "note": ""
+    }
+  ]
+}

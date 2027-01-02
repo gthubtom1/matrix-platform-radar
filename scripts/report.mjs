@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { kinds, levelOf } from './diff.mjs'
-import { publicOnly, readJson, root, sha256, writeJson } from './probe.mjs'
+import { cstStamp, publicOnly, readJson, root, sha256, writeJson } from './probe.mjs'
 
 const date = time => new Date(new Date(time).getTime() + 8 * 3600000).toISOString().slice(0, 10)
 const names = {
@@ -76,18 +76,32 @@ function versions(dir, probes, previous) {
   return current
 }
 
+// 没有可报条目时也要留一份「今天查过、结论是没变」的记录，
+// 否则 latest.md 会长期停留在上一次真变化那天，读的人会误以为那是今天的结论。
+function noChange(before, after) {
+  const lines = ['状态: no-change', '检查时间: ' + cstStamp(), '各源:']
+  for (const [source, v] of Object.entries(after)) {
+    const name = [source, v.type].filter(Boolean).join('/')
+    if (v.skipped) { lines.push('  - ' + name + ' 未探测'); continue }
+    const prev = before?.[source]?.version
+    lines.push('  - ' + name + ' ' + (prev === v.version ? v.version + '（未变）'
+      : (prev ?? '—') + ' → ' + v.version))
+  }
+  return lines.join('\n') + '\n'
+}
+
 export function report(diff, dir, source) {
   const { platforms } = readJson(join(dir, 'watchlist.json'))
   const probes = readJson(join(dir, 'state/probes.json'))
   const state = join(dir, 'state/versions.json')
-  const next = versions(dir, probes, existsSync(state) ? readJson(state) : {})
+  const previous = existsSync(state) ? readJson(state) : {}
+  const next = versions(dir, probes, previous)
   const text = render(diff, platforms, probes.find(p => p.source === source))
-  if (text) {
-    const reports = join(dir, 'reports')
-    mkdirSync(reports, { recursive: true })
-    const markdown = '~~~text\n' + text + '\n~~~\n'
-    for (const name of [date(Date.now()), 'latest']) writeFileSync(join(reports, name + '.md'), markdown)
-  }
+  const reports = join(dir, 'reports')
+  mkdirSync(reports, { recursive: true })
+  const markdown = text ? '~~~text\n' + text + '\n~~~\n' : noChange(previous, next)
+  writeFileSync(join(reports, 'latest.md'), markdown)
+  if (text) writeFileSync(join(reports, date(Date.now()) + '.md'), markdown)
   writeJson(state, next)
   return text || 'no-change'
 }

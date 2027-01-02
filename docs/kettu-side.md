@@ -6,8 +6,8 @@
 
 | 端 | 谁 | 做什么 | 自动化程度 |
 |---|---|---|---|
-| 上游探测 | Muse | 每天 03:00 探测、快照、比对、出报告、推仓库 | 全自动 |
-| 日检与整理 | Kettu Bot `@ag-director` | 每天 07:00 拉仓库、整理待处理清单、通知人 | 全自动（只出清单） |
+| 上游探测 | Muse | 每天 03:00 探测、快照、比对、写报告与心跳、推仓库 | 全自动 |
+| 日检与整理 | Kettu Bot `@radar` | 每天 07:00 拉仓库、读心跳判定「真没变 / 有变化 / 没跑成」、整理待处理清单 | 全自动（只出清单与告警） |
 | 拍板 | 人 | 决定是否适配、优先级、是否顺带补功能 | 人工 |
 | 实施 | crebee-multipost 项目会话（主对话） | 按工作单改那一个平台目录、跑冒烟、合 main | 人工批准后执行 |
 
@@ -16,15 +16,36 @@
 ## 二、Kettu 端已有的事实
 
 - 提示词：`prompts/kettu.md`（本仓库内，Bot 日检时按其规则执行）。
-- 定时任务：Kettu Routine `r-5df15652558c`「雷达日检 · 平台变更报告」，cron `0 7 * * *`（本机时区），归属 Bot `@ag-director`，权限 `commands`，时限 15 分钟，项目为本 Bot 工作区。
+- 定时任务：Kettu Routine `r-5df15652558c`「雷达日检 · 平台变更报告」，cron `0 7 * * *`（本机时区），归属 Bot `@radar`，权限 `commands`，时限 15 分钟，项目为该 Bot 工作区。
 - 运行目录：该 Bot 工作区下的 `repos/matrix-platform-radar`，运行前先 `git pull --ff-only origin main`。
-- 首次运行只记录基线标记并报告各源当前版本，不生成待处理清单；之后只在有变化时出清单。
+- 首次运行只记录基线并报告各源当前版本，不生成待处理清单；之后按心跳判三种状态。
+
+## 二之二、心跳：为什么无变化也必须提交
+
+Kettu 端不探测，只看仓库。如果 Muse 只在有变化时提交，那么「今天没有新提交」有两种完全不同的含义，读的一侧无法分辨：
+
+| 仓库现象 | 可能是 | 后果 |
+|---|---|---|
+| 无变化、无提交 | 上游真没发版（正常） | 没事 |
+| 无变化、无提交 | Muse 没跑 / 跑挂了（故障） | **链路断了也不会有人知道** |
+
+所以每次运行都必须留两个痕迹，**与有无变化无关**：
+
+- `state/heartbeat.json` — 机器读。末轮字段：`date`（北京时间日期）、`checkedAt`、`status`（`ok`/`error`）、`changed`（`true`/`false`/`null`）、`levels`、`report`、各源 `prevVersion → version` 与 `prevHash → hash`、`note`。保留最近 30 轮。
+- `reports/latest.md` — 人读。**永远是最后一轮的结论**：有变化是清单，没变化是 `状态: no-change` + 检查时间 + 各源是否未变。`reports/<date>.md` 只在真变化时写，避免攒一年空文件。
+
+判变化看**版本 + 响应体哈希**，不只看版本号——上游可能版本号不动而内容变了。
+
+Kettu 端的读法见 `prompts/kettu.md`：心跳 `date` 是今天且 `changed:false` 才允许静默；心跳缺失、`error`、或日期不是今天，一律告警。
 
 ## 三、日常节奏
 
 ```
-03:00  Muse：探测 → 有变化才写报告 → commit & push
-07:00  Kettu Bot：git pull → 读 latest.md → 无变化回一句 no-change；有变化出待处理清单
+03:00  Muse：探测 → 快照 → 比对 → 覆盖 latest.md → 追加 heartbeat → commit & push（无变化也提交）
+07:00  Kettu Bot：git pull → 读 heartbeat 末条
+         changed=false 且是今天  → 回一句 no-change
+         changed=true            → 出待处理清单
+         error / 日期不是今天    → 告警「Muse 没跑成」
   ??:?? 人：看清单，决定做不做、先做哪个
   ??:?? Bot：把批准项写成工作单，发给 crebee-multipost 项目会话
   ??:?? 主对话：只改该平台目录 + 跑冒烟 → 合 main → 报提交号
@@ -40,7 +61,11 @@
 
 | 现象 | 先查 |
 |---|---|
-| 几天没报告 | Muse 的 03:00 任务是否成功；`state/versions.json` 的 `fetchedAt` 是否更新 |
+| 几天没有新提交 | `state/heartbeat.json` 末轮的 `at` / `date`。没有心跳 = Muse 没跑，不是「无变化」 |
+| 心跳有，但 `status: error` | 同轮 `note` 里写的失败原因 |
+| 心跳说没变，但上游确实发版了 | 对比同轮 `sources.*.hash` 与上游响应体实际哈希；只比版本号会漏「版本没动、内容变了」 |
+| 心跳有、`latest.md` 却是旧内容 | 两文件不在同一轮（`checkedAt` 对不上），按「需人工判断」查 |
 | 报告里有变化但我方未动 | 是否人未点头（这是设计如此，不是故障） |
 | 报告把自定义建议掉了 | 检查该平台在 `watchlist.json` 的 `ourCustomizations` 是否漏写 |
 | 某平台永远无报告 | 检查它的 `sources` 是否为空（10 家西方平台三家上游都不覆盖，只能靠我方冒烟） |
+| 蚁小二 RPA / DESKTOP 从不进基线 | 这两类当前只做版本探活，靠 `node scripts/heartbeat.mjs --extra tmp/rpa.json` 记账，不出快照、不进 diff（已知限制） |

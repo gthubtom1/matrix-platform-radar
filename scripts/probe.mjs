@@ -7,6 +7,11 @@ import { parse } from 'yaml'
 
 export const root = fileURLToPath(new URL('../', import.meta.url))
 export const sha256 = data => createHash('sha256').update(data).digest('hex')
+// 报告与心跳一律按北京时间表述，避免 UTC 跨日导致日期对不上。
+export const cstStamp = (time = Date.now()) =>
+  new Date(new Date(time).getTime() + 8 * 3600000).toISOString().slice(0, 19).replace('T', ' ') + ' CST'
+export const cstDate = (time = Date.now()) =>
+  new Date(new Date(time).getTime() + 8 * 3600000).toISOString().slice(0, 10)
 export const readJson = path => JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''))
 const { sources } = readJson(join(root, 'watchlist.json'))
 
