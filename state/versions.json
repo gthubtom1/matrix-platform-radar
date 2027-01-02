@@ -3,12 +3,12 @@
     "type": "CRAWLER",
     "version": "5.8.13",
     "sha256": "7bd78a17afb9a3284e63323c44b8a08c801cdb66bff0d8b24e55a29649b5ac3b",
-    "fetchedAt": "2026-12-31T04:44:04.463Z"
+    "fetchedAt": "2027-01-02T02:36:44.978Z"
   },
   "crebee": {
     "version": "1.9.17",
     "sha256": "6368c09de35f93268bc0ef1efe933de48b47bcd1a3d646215a9b949267389a00",
-    "fetchedAt": "2026-12-31T04:44:04.540Z"
+    "fetchedAt": "2027-01-02T02:36:53.538Z"
   },
   "multipost": {
     "skipped": true,
